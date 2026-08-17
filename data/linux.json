@@ -1,0 +1,20 @@
+{
+    "service" : "linux",
+    "icon" : "🐧",
+    "categories" : [
+        {
+            "name": "Permissions",
+            "commands" : [
+                {
+                    "commands" : "chmod 755 file.sh",
+                    "short_desc" : "change file permissions",
+                    "explaination" : "Sets read/write/execute permissions. 755 = owner: rwx, group/others: rx.",
+                    "example" : "chmod 755 deploy.sh",
+                    "tags" : ["permissions","chmod","execute"]
+
+                }
+            ]
+        }
+    ]
+}
+
