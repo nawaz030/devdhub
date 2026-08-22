@@ -3,4 +3,4 @@ dchenv/
 __pycache__/
 
 *.pem
-*.key
+*.key.env
