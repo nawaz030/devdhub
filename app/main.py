@@ -7,22 +7,6 @@ from app.routers import commands, search, favorites
 from app.database import engine, Base
 from app import models
 
-Base.metadata.create_all(bind=engine)
-
-app = FastAPI(
-    title = "DevOps Command Hub",
-    description="Searchable reference for Linux, Docker, Git, AWS CLI, and PostgreSQL commands.", 
-    version="1.0.0" , 
-    )
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-Base.metadata.create_all(bind=engine)
-
 _trigger_function = DDL("""
 CREATE OR REPLACE FUNCTION commands_search_vector_update() RETURNS trigger AS $$
 begin
@@ -46,6 +30,18 @@ FOR EACH ROW EXECUTE FUNCTION commands_search_vector_update();
 event.listen(models.Command.__table__, "after_create", _trigger_function)
 event.listen(models.Command.__table__, "after_create", _trigger)
 
+Base.metadata.create_all(bind=engine)
+app = FastAPI(
+    title = "DevOps Command Hub",
+    description="Searchable reference for Linux, Docker, Git, AWS CLI, and PostgreSQL commands.", 
+    version="1.0.0" , 
+    )
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 app.include_router(commands.router)
 app.include_router(search.router)
 app.include_router(favorites.router)

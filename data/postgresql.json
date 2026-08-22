@@ -1,0 +1,192 @@
+{
+  "slug": "postgresql",
+  "name": "PostgreSQL",
+  "description": "PostgreSQL database administration and queries.",
+  "icon": "database",
+  "commands": [
+    {
+      "command": "psql -U user -d dbname",
+      "short_description": "Connect to a database with psql",
+      "explanation": "Opens an interactive psql session connected to the given database as the given user.",
+      "example": "psql -U devops_user -d devops_command_hub -h localhost",
+      "tags": "psql,connect",
+      "category": "Connecting with psql"
+    },
+    {
+      "command": "\\l",
+      "short_description": "List all databases",
+      "explanation": "A psql meta-command that lists every database on the connected server.",
+      "example": "\\l",
+      "tags": "meta-commands,databases",
+      "category": "Databases"
+    },
+    {
+      "command": "CREATE DATABASE mydb;",
+      "short_description": "Create a new database",
+      "explanation": "Creates a new, empty database owned by the current role.",
+      "example": "CREATE DATABASE devops_command_hub;",
+      "tags": "databases,create",
+      "category": "Databases"
+    },
+    {
+      "command": "\\dt",
+      "short_description": "List tables in the current database",
+      "explanation": "A psql meta-command that lists all tables in the current schema (usually 'public').",
+      "example": "\\dt",
+      "tags": "meta-commands,tables",
+      "category": "Tables"
+    },
+    {
+      "command": "CREATE TABLE users (id SERIAL PRIMARY KEY, name TEXT);",
+      "short_description": "Create a table",
+      "explanation": "Defines a new table with an auto-incrementing primary key and a text column.",
+      "example": "CREATE TABLE commands (id SERIAL PRIMARY KEY, command TEXT NOT NULL);",
+      "tags": "tables,create,ddl",
+      "category": "Tables"
+    },
+    {
+      "command": "CREATE USER appuser WITH PASSWORD 'pw';",
+      "short_description": "Create a role/user",
+      "explanation": "Creates a new PostgreSQL role that can log in with the given password.",
+      "example": "CREATE USER devops_user WITH PASSWORD 'secure_password';",
+      "tags": "users,roles,create",
+      "category": "Users/Roles"
+    },
+    {
+      "command": "ALTER USER appuser WITH SUPERUSER;",
+      "short_description": "Grant superuser to a role",
+      "explanation": "Elevates a role to superuser, bypassing all permission checks. Use sparingly, never in production apps.",
+      "example": "ALTER USER admin_user WITH SUPERUSER;",
+      "tags": "users,roles,alter",
+      "category": "Users/Roles"
+    },
+    {
+      "command": "GRANT ALL PRIVILEGES ON DATABASE mydb TO appuser;",
+      "short_description": "Grant privileges on a database",
+      "explanation": "Gives a role full read/write/DDL privileges on the specified database.",
+      "example": "GRANT ALL PRIVILEGES ON DATABASE devops_command_hub TO devops_user;",
+      "tags": "permissions,grant",
+      "category": "Permissions"
+    },
+    {
+      "command": "SELECT * FROM commands LIMIT 10;",
+      "short_description": "Select rows from a table",
+      "explanation": "Retrieves up to 10 rows from the commands table, all columns.",
+      "example": "SELECT command, short_description FROM commands LIMIT 10;",
+      "tags": "select,query",
+      "category": "SELECT"
+    },
+    {
+      "command": "INSERT INTO categories (service_id, slug, name) VALUES (1, 'networking', 'Networking');",
+      "short_description": "Insert a row",
+      "explanation": "Adds a new row to a table with explicit column values.",
+      "example": "INSERT INTO services (slug, name) VALUES ('linux', 'Linux');",
+      "tags": "insert,dml",
+      "category": "INSERT"
+    },
+    {
+      "command": "UPDATE commands SET tags = 'updated' WHERE id = 1;",
+      "short_description": "Update rows",
+      "explanation": "Modifies existing rows matching the WHERE clause; without a WHERE clause it updates every row.",
+      "example": "UPDATE commands SET explanation = 'Revised text' WHERE id = 42;",
+      "tags": "update,dml",
+      "category": "UPDATE"
+    },
+    {
+      "command": "DELETE FROM favorites WHERE session_id = 'abc';",
+      "short_description": "Delete rows",
+      "explanation": "Removes rows matching the WHERE clause; without WHERE it deletes every row in the table.",
+      "example": "DELETE FROM favorites WHERE command_id = 17;",
+      "tags": "delete,dml",
+      "category": "DELETE"
+    },
+    {
+      "command": "SELECT * FROM commands WHERE category_id = 3;",
+      "short_description": "Filter rows with WHERE",
+      "explanation": "Restricts a query to only rows matching a condition.",
+      "example": "SELECT * FROM commands WHERE tags LIKE '%docker%';",
+      "tags": "where,filter",
+      "category": "WHERE"
+    },
+    {
+      "command": "SELECT * FROM commands ORDER BY created_at DESC;",
+      "short_description": "Sort query results",
+      "explanation": "Orders result rows by one or more columns; DESC for descending, ASC (default) for ascending.",
+      "example": "SELECT * FROM commands ORDER BY command ASC;",
+      "tags": "order-by,sort",
+      "category": "ORDER BY"
+    },
+    {
+      "command": "SELECT category_id, COUNT(*) FROM commands GROUP BY category_id;",
+      "short_description": "Aggregate rows with GROUP BY",
+      "explanation": "Groups rows sharing a value and computes an aggregate (COUNT, SUM, AVG, etc.) per group.",
+      "example": "SELECT service_id, COUNT(*) FROM categories GROUP BY service_id;",
+      "tags": "group-by,aggregate",
+      "category": "GROUP BY"
+    },
+    {
+      "command": "SELECT c.command, cat.name FROM commands c JOIN categories cat ON c.category_id = cat.id;",
+      "short_description": "Combine rows from two tables with JOIN",
+      "explanation": "Returns rows combining matching data from both tables based on the ON condition.",
+      "example": "SELECT s.name, cat.name FROM services s JOIN categories cat ON cat.service_id = s.id;",
+      "tags": "join,query",
+      "category": "JOIN"
+    },
+    {
+      "command": "CREATE INDEX idx_commands_category ON commands(category_id);",
+      "short_description": "Create an index",
+      "explanation": "Speeds up lookups/filters on the indexed column at the cost of slightly slower writes.",
+      "example": "CREATE INDEX idx_commands_search ON commands USING GIN(search_vector);",
+      "tags": "index,performance",
+      "category": "Indexes"
+    },
+    {
+      "command": "ALTER TABLE commands ADD COLUMN difficulty TEXT;",
+      "short_description": "Alter a table's structure",
+      "explanation": "Adds, removes, or modifies columns and constraints on an existing table.",
+      "example": "ALTER TABLE commands ADD COLUMN usage_count INTEGER DEFAULT 0;",
+      "tags": "alter,ddl",
+      "category": "ALTER"
+    },
+    {
+      "command": "DROP TABLE old_table;",
+      "short_description": "Delete a table entirely",
+      "explanation": "Permanently removes a table and all of its data. Irreversible without a backup.",
+      "example": "DROP TABLE IF EXISTS staging_import;",
+      "tags": "drop,ddl",
+      "category": "DROP"
+    },
+    {
+      "command": "pg_dump -U user dbname > backup.sql",
+      "short_description": "Back up a database to a SQL file",
+      "explanation": "Exports the full schema and data of a database as a plain-text SQL script.",
+      "example": "pg_dump -U devops_user devops_command_hub > backup_2026-08-15.sql",
+      "tags": "backup,pg_dump",
+      "category": "Backup/Restore"
+    },
+    {
+      "command": "psql -U user dbname < backup.sql",
+      "short_description": "Restore a database from a SQL file",
+      "explanation": "Replays a SQL dump file against a database, recreating its schema and data.",
+      "example": "psql -U devops_user devops_command_hub < backup_2026-08-15.sql",
+      "tags": "restore,psql",
+      "category": "Backup/Restore"
+    },
+    {
+      "command": "\\d commands",
+      "short_description": "Describe a table's structure",
+      "explanation": "A psql meta-command showing a table's columns, types, indexes, and foreign keys.",
+      "example": "\\d commands",
+      "tags": "meta-commands,describe",
+      "category": "psql Meta-Commands"
+    },
+    {
+      "command": "\\q",
+      "short_description": "Quit psql",
+      "explanation": "Exits the interactive psql session.",
+      "example": "\\q",
+      "tags": "meta-commands,quit",
+      "category": "psql Meta-Commands"
+    }
+  ]
+}

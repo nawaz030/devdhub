@@ -1,0 +1,200 @@
+{
+  "slug": "docker",
+  "name": "Docker",
+  "description": "Container and image management with Docker.",
+  "icon": "box",
+  "commands": [
+    {
+      "command": "docker images",
+      "short_description": "List local images",
+      "explanation": "Shows all Docker images stored locally, with repository, tag, ID, and size.",
+      "example": "docker images",
+      "tags": "images,list",
+      "category": "Images"
+    },
+    {
+      "command": "docker rmi image_id",
+      "short_description": "Remove an image",
+      "explanation": "Deletes a local image by ID or name:tag, freeing disk space. Fails if a container still uses it.",
+      "example": "docker rmi myapp:1.0",
+      "tags": "images,cleanup",
+      "category": "Images"
+    },
+    {
+      "command": "docker run -d -p 8000:8000 myapp",
+      "short_description": "Run a container from an image",
+      "explanation": "Starts a container in detached mode (-d) and maps host port 8000 to container port 8000.",
+      "example": "docker run -d -p 8000:8000 --name api myapp:latest",
+      "tags": "containers,run",
+      "category": "Containers"
+    },
+    {
+      "command": "docker ps -a",
+      "short_description": "List all containers",
+      "explanation": "Shows all containers including stopped ones (-a); without -a only running containers are shown.",
+      "example": "docker ps -a",
+      "tags": "containers,list",
+      "category": "Containers"
+    },
+    {
+      "command": "docker stop container_id",
+      "short_description": "Stop a running container",
+      "explanation": "Sends SIGTERM to gracefully stop a running container, then SIGKILL after a timeout if it hasn't exited.",
+      "example": "docker stop api",
+      "tags": "containers,stop",
+      "category": "Containers"
+    },
+    {
+      "command": "docker rm container_id",
+      "short_description": "Remove a container",
+      "explanation": "Deletes a stopped container. Add -f to force-remove a running one.",
+      "example": "docker rm api",
+      "tags": "containers,cleanup",
+      "category": "Containers"
+    },
+    {
+      "command": "FROM python:3.11-slim",
+      "short_description": "Base image instruction",
+      "explanation": "The first instruction in a Dockerfile; every subsequent layer builds on top of this base image.",
+      "example": "FROM python:3.11-slim",
+      "tags": "dockerfile,base-image",
+      "category": "Dockerfile"
+    },
+    {
+      "command": "COPY . /app",
+      "short_description": "Copy files into the image",
+      "explanation": "Copies files from the build context (host) into the image filesystem at build time.",
+      "example": "COPY requirements.txt /app/requirements.txt",
+      "tags": "dockerfile,copy",
+      "category": "Dockerfile"
+    },
+    {
+      "command": "docker volume create mydata",
+      "short_description": "Create a named volume",
+      "explanation": "Creates a Docker-managed volume that persists data outside any single container's lifecycle.",
+      "example": "docker volume create pgdata",
+      "tags": "volumes,create",
+      "category": "Volumes"
+    },
+    {
+      "command": "docker volume ls",
+      "short_description": "List volumes",
+      "explanation": "Shows all Docker volumes on the host, both named and anonymous.",
+      "example": "docker volume ls",
+      "tags": "volumes,list",
+      "category": "Volumes"
+    },
+    {
+      "command": "docker network create mynet",
+      "short_description": "Create a custom network",
+      "explanation": "Creates a user-defined bridge network so containers can reach each other by container name.",
+      "example": "docker network create app-network",
+      "tags": "networks,create",
+      "category": "Networks"
+    },
+    {
+      "command": "docker network ls",
+      "short_description": "List networks",
+      "explanation": "Shows all Docker networks, including the default bridge, host, and none networks.",
+      "example": "docker network ls",
+      "tags": "networks,list",
+      "category": "Networks"
+    },
+    {
+      "command": "docker compose up --build",
+      "short_description": "Build and start all services",
+      "explanation": "Builds images (if needed) and starts every service defined in docker-compose.yml.",
+      "example": "docker compose up --build",
+      "tags": "compose,up",
+      "category": "Docker Compose"
+    },
+    {
+      "command": "docker compose down -v",
+      "short_description": "Stop and remove everything, including volumes",
+      "explanation": "Stops all services, removes containers and networks, and -v also deletes named volumes (wipes data).",
+      "example": "docker compose down -v",
+      "tags": "compose,down,cleanup",
+      "category": "Docker Compose"
+    },
+    {
+      "command": "docker logs -f container_id",
+      "short_description": "Follow a container's logs",
+      "explanation": "Streams a container's stdout/stderr in real time; -f keeps following as new logs are written.",
+      "example": "docker logs -f api",
+      "tags": "logs,follow",
+      "category": "Logs"
+    },
+    {
+      "command": "docker compose logs -f api",
+      "short_description": "Follow logs for a Compose service",
+      "explanation": "Streams logs for one named service defined in docker-compose.yml.",
+      "example": "docker compose logs -f api",
+      "tags": "logs,compose",
+      "category": "Logs"
+    },
+    {
+      "command": "docker exec -it container_id bash",
+      "short_description": "Open a shell inside a running container",
+      "explanation": "Runs an interactive (-i) TTY (-t) bash session inside an already-running container.",
+      "example": "docker exec -it api bash",
+      "tags": "exec,shell",
+      "category": "Exec"
+    },
+    {
+      "command": "docker exec container_id command",
+      "short_description": "Run a one-off command in a container",
+      "explanation": "Executes a single command inside a running container without opening an interactive shell.",
+      "example": "docker exec api python manage.py migrate",
+      "tags": "exec,run",
+      "category": "Exec"
+    },
+    {
+      "command": "docker build -t myapp:1.0 .",
+      "short_description": "Build an image from a Dockerfile",
+      "explanation": "Builds an image from the Dockerfile in the current directory (.) and tags it myapp:1.0.",
+      "example": "docker build -t devops-hub-api:latest .",
+      "tags": "build,image",
+      "category": "Build"
+    },
+    {
+      "command": "docker build --no-cache -t myapp .",
+      "short_description": "Build without using the layer cache",
+      "explanation": "Forces a full rebuild, ignoring cached layers \u2014 useful when a cached layer is stale.",
+      "example": "docker build --no-cache -t myapp:latest .",
+      "tags": "build,cache",
+      "category": "Build"
+    },
+    {
+      "command": "docker push user/myapp:1.0",
+      "short_description": "Push an image to a registry",
+      "explanation": "Uploads a locally tagged image to a remote registry like Docker Hub.",
+      "example": "docker push myuser/devops-hub:1.0",
+      "tags": "registry,push",
+      "category": "Push/Pull"
+    },
+    {
+      "command": "docker pull postgres:16-alpine",
+      "short_description": "Pull an image from a registry",
+      "explanation": "Downloads an image from a registry to the local machine without running it.",
+      "example": "docker pull postgres:16-alpine",
+      "tags": "registry,pull",
+      "category": "Push/Pull"
+    },
+    {
+      "command": "docker system prune -a",
+      "short_description": "Remove all unused images, containers, and networks",
+      "explanation": "Aggressively cleans up everything not currently in use by a running container. Use with caution.",
+      "example": "docker system prune -a --volumes",
+      "tags": "cleanup,prune",
+      "category": "Cleanup"
+    },
+    {
+      "command": "docker login",
+      "short_description": "Authenticate to a registry",
+      "explanation": "Logs in to Docker Hub (or another registry) so subsequent push/pull commands are authenticated.",
+      "example": "docker login -u myuser",
+      "tags": "registry,login",
+      "category": "Registry"
+    }
+  ]
+}

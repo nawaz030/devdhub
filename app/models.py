@@ -13,8 +13,8 @@ class Service(Base):
     description = Column(Text, nullable = True)
     icon = Column(String(50), nullable = True)
     
-    categoreis = relationship(
-        "Categoriy", back_populates="service", cascade = "all, delete-orphan"
+    categories = relationship(
+        "Category", back_populates="service", cascade = "all, delete-orphan"
     )
     def __repr__(self):
         return f"<Service {self.slug}>"
@@ -51,7 +51,7 @@ class Command(Base):
 
     category = relationship("Category", back_populates="commands")
     favorites = relationship(
-        " Favorite", back_populates="command", cascade = "all, delete-orphan"
+        "Favorite", back_populates="command", cascade = "all, delete-orphan"
     )
     __table_args__=(
         Index ("ix_command_search_vector","search_vector",postgresql_using="gin"),

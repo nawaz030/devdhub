@@ -1,0 +1,200 @@
+{
+  "slug": "git",
+  "name": "Git",
+  "description": "Version control with Git.",
+  "icon": "git-branch",
+  "commands": [
+    {
+      "command": "git init",
+      "short_description": "Initialize a new repository",
+      "explanation": "Creates a new, empty Git repository in the current directory (a .git folder).",
+      "example": "git init",
+      "tags": "setup,init",
+      "category": "Repository Setup"
+    },
+    {
+      "command": "git clone url",
+      "short_description": "Clone a remote repository",
+      "explanation": "Downloads a full copy of a remote repository, including its history, into a new local directory.",
+      "example": "git clone https://github.com/user/repo.git",
+      "tags": "clone,setup",
+      "category": "Clone"
+    },
+    {
+      "command": "git status",
+      "short_description": "Show working tree status",
+      "explanation": "Lists staged, unstaged, and untracked changes compared to the last commit.",
+      "example": "git status",
+      "tags": "status",
+      "category": "Status"
+    },
+    {
+      "command": "git add file.py",
+      "short_description": "Stage a file for commit",
+      "explanation": "Adds a file's current contents to the staging area, to be included in the next commit.",
+      "example": "git add app/main.py",
+      "tags": "staging,add",
+      "category": "Add/Commit"
+    },
+    {
+      "command": "git commit -m 'message'",
+      "short_description": "Commit staged changes",
+      "explanation": "Creates a new commit from staged changes with the given commit message.",
+      "example": "git commit -m 'Add search endpoint'",
+      "tags": "commit",
+      "category": "Add/Commit"
+    },
+    {
+      "command": "git branch feature-x",
+      "short_description": "Create a new branch",
+      "explanation": "Creates a new branch pointing at the current commit, without switching to it.",
+      "example": "git branch feature/search-endpoint",
+      "tags": "branches,create",
+      "category": "Branches"
+    },
+    {
+      "command": "git checkout -b feature-x",
+      "short_description": "Create and switch to a new branch",
+      "explanation": "Creates a new branch and immediately switches the working directory to it.",
+      "example": "git checkout -b feature/favorites-api",
+      "tags": "branches,switch",
+      "category": "Branches"
+    },
+    {
+      "command": "git merge feature-x",
+      "short_description": "Merge a branch into the current branch",
+      "explanation": "Integrates changes from the named branch into the branch you currently have checked out.",
+      "example": "git checkout main && git merge feature/search",
+      "tags": "merge",
+      "category": "Merge"
+    },
+    {
+      "command": "git rebase main",
+      "short_description": "Replay current branch commits onto another branch",
+      "explanation": "Moves the current branch's commits to start from the tip of main, producing a linear history.",
+      "example": "git rebase main",
+      "tags": "rebase",
+      "category": "Rebase"
+    },
+    {
+      "command": "git rebase -i HEAD~3",
+      "short_description": "Interactively rewrite recent commits",
+      "explanation": "Opens an editor listing the last 3 commits, letting you squash, reword, or reorder them.",
+      "example": "git rebase -i HEAD~3",
+      "tags": "rebase,interactive",
+      "category": "Rebase"
+    },
+    {
+      "command": "git remote add origin url",
+      "short_description": "Link a local repo to a remote",
+      "explanation": "Registers a remote named 'origin' pointing to the given URL for future push/pull/fetch.",
+      "example": "git remote add origin https://github.com/user/devops-command-hub.git",
+      "tags": "remote,setup",
+      "category": "Remote"
+    },
+    {
+      "command": "git push -u origin main",
+      "short_description": "Push commits and set upstream",
+      "explanation": "Uploads commits to the remote and sets 'origin/main' as the default push/pull target for this branch.",
+      "example": "git push -u origin main",
+      "tags": "push,remote",
+      "category": "Push/Pull/Fetch"
+    },
+    {
+      "command": "git pull",
+      "short_description": "Fetch and merge remote changes",
+      "explanation": "Downloads new commits from the remote and merges them into the current branch.",
+      "example": "git pull origin main",
+      "tags": "pull,remote",
+      "category": "Push/Pull/Fetch"
+    },
+    {
+      "command": "git fetch",
+      "short_description": "Download remote changes without merging",
+      "explanation": "Updates your local knowledge of the remote's branches/commits without touching your working files.",
+      "example": "git fetch origin",
+      "tags": "fetch,remote",
+      "category": "Push/Pull/Fetch"
+    },
+    {
+      "command": "git tag v1.0.0",
+      "short_description": "Create a lightweight tag",
+      "explanation": "Marks the current commit with a named tag, commonly used for release versions.",
+      "example": "git tag v1.0.0 && git push origin v1.0.0",
+      "tags": "tags,release",
+      "category": "Tags"
+    },
+    {
+      "command": "git stash",
+      "short_description": "Temporarily shelve uncommitted changes",
+      "explanation": "Saves your uncommitted working-directory changes and reverts to a clean state, so you can switch branches.",
+      "example": "git stash && git checkout main",
+      "tags": "stash",
+      "category": "Stash"
+    },
+    {
+      "command": "git stash pop",
+      "short_description": "Reapply the most recent stash",
+      "explanation": "Restores the most recently stashed changes and removes them from the stash list.",
+      "example": "git stash pop",
+      "tags": "stash",
+      "category": "Stash"
+    },
+    {
+      "command": "git reset --hard HEAD~1",
+      "short_description": "Discard the last commit and all changes",
+      "explanation": "Moves the branch pointer back one commit and discards all working-directory and staged changes. Destructive.",
+      "example": "git reset --hard HEAD~1",
+      "tags": "reset,undo",
+      "category": "Reset"
+    },
+    {
+      "command": "git reset --soft HEAD~1",
+      "short_description": "Undo the last commit, keep changes staged",
+      "explanation": "Moves the branch pointer back one commit but keeps all changes staged for a new commit.",
+      "example": "git reset --soft HEAD~1",
+      "tags": "reset,undo",
+      "category": "Reset"
+    },
+    {
+      "command": "git revert commit_hash",
+      "short_description": "Create a new commit that undoes a previous one",
+      "explanation": "Safely undoes a commit's changes by creating a new commit, without rewriting history.",
+      "example": "git revert a1b2c3d",
+      "tags": "revert,undo",
+      "category": "Revert"
+    },
+    {
+      "command": "git cherry-pick commit_hash",
+      "short_description": "Apply a specific commit from another branch",
+      "explanation": "Copies a single commit's changes onto the current branch as a new commit.",
+      "example": "git cherry-pick a1b2c3d",
+      "tags": "cherry-pick",
+      "category": "Cherry-Pick"
+    },
+    {
+      "command": "git log --oneline --graph",
+      "short_description": "View commit history as a graph",
+      "explanation": "Shows a compact, one-line-per-commit history with ASCII branch/merge graph lines.",
+      "example": "git log --oneline --graph --all",
+      "tags": "log,history",
+      "category": "Logs/Diff"
+    },
+    {
+      "command": "git diff",
+      "short_description": "Show unstaged changes",
+      "explanation": "Displays line-by-line differences between the working directory and the last commit (or staging area).",
+      "example": "git diff app/models.py",
+      "tags": "diff,changes",
+      "category": "Logs/Diff"
+    },
+    {
+      "command": "git reflog",
+      "short_description": "Show a log of where HEAD has pointed",
+      "explanation": "Lists every place HEAD has been, even after resets or rebases \u2014 the primary tool for recovering 'lost' commits.",
+      "example": "git reflog",
+      "tags": "recovery,undo",
+      "category": "Undo/Recovery"
+    }
+  ]
+}

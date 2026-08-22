@@ -36,6 +36,9 @@ class CommandWithContext(CommandOut):
     service_slug :str
     rank : Optional[float] = None
 
+class FavoriteCreate(BaseModel):
+    session_id: str
+    command_id: int
 
 class FavoriteOut(BaseModel):
     model_config = ConfigDict(from_attributes = True)
