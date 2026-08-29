@@ -1,0 +1,59 @@
+name : CI 
+on:
+  push :
+    branches: [main]
+  pull_request :
+    branches : [main]
+
+jobs :
+  test :
+    runs-on : ubuntu-latest
+
+    services:
+      postgres:
+        image : postgres:16-alpine
+        env : 
+          POSTGRES_USER : devops_user
+          POSTGRES_PASSWORD : ci_test_password
+          POSTGRES_DB : devops_command_hub_test
+        ports:
+          - 5432:5432
+        options : >-
+          --health-cmd "pg_isready -U devops_user -d devops_command_hub_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg2://devops_user:ci_test_password@localhost:5432/devops_command_hub_test
+
+    steps:
+      - name: Checkout code 
+        uses: actions/checkout@v4
+
+      - name : Set up python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache : "pip"
+      
+      - name : Install dependencies 
+        run : pip install -r requirements.txt
+
+      - name : Wait for postgreSQL
+        run : |
+          until pg_isready -h localhost -p 5432 -U devops_user; do 
+            echo "waiting for postgres..."
+            sleep 2 
+          done
+        env:
+          PGPASSWORD : ci_test_password
+
+      - name: Run tests
+        run : pytest -v
+      
+      - name : Run data loader against a scratch DB (smoke test)
+        run : |
+          python scripts/seed.py
+        env:
+          DATABASE_URL : postgresql+psycopg2://devops_user:ci_test_password@localhost:5432/devops_command_hub_test
