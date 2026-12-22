@@ -7,6 +7,8 @@ from app.routers import commands, search, favorites
 from app.database import engine, Base
 from app import models
 
+from scripts.seed import main as seed_main
+
 _trigger_function = DDL("""
 CREATE OR REPLACE FUNCTION commands_search_vector_update() RETURNS trigger AS $$
 begin
@@ -45,6 +47,10 @@ app.add_middleware(
 app.include_router(commands.router)
 app.include_router(search.router)
 app.include_router(favorites.router)
+@app.post("/admin/seed")
+def run_seed():
+  seed_main()
+  return {"status": "seeded"}
 
 app.mount("/", StaticFiles(directory = 'static', html = True), name = "static")
 
