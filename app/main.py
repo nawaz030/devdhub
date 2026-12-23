@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+import os
+from fastapi import FastAPI, Header, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import event
@@ -34,10 +35,10 @@ event.listen(models.Command.__table__, "after_create", _trigger)
 
 Base.metadata.create_all(bind=engine)
 app = FastAPI(
-    title = "DevOps Command Hub",
-    description="Searchable reference for Linux, Docker, Git, AWS CLI, and PostgreSQL commands.", 
-    version="1.0.0" , 
-    )
+    title="DevOps Command Hub",
+    description="Searchable reference for Linux, Docker, Git, AWS CLI, and PostgreSQL commands.",
+    version="1.0.0",
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -47,10 +48,15 @@ app.add_middleware(
 app.include_router(commands.router)
 app.include_router(search.router)
 app.include_router(favorites.router)
+
+
 @app.post("/admin/seed")
-def run_seed():
-  seed_main()
-  return {"status": "seeded"}
+def run_seed(x_admin_key: str = Header(..., alias="X-Admin-Key")):
+    expected_key = os.getenv("ADMIN_SEED_KEY")
+    if not expected_key or x_admin_key != expected_key:
+        raise HTTPException(status_code=403, detail="Forbidden")
+    seed_main()
+    return {"status": "seeded"}
 
-app.mount("/", StaticFiles(directory = 'static', html = True), name = "static")
 
+app.mount("/", StaticFiles(directory="static", html=True), name="static")
