@@ -1,0 +1,6 @@
+.env
+dchenv/
+__pycache__/
+
+*.pem
+*.key.env

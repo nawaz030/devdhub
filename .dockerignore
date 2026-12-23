@@ -1,0 +1,11 @@
+```
+venv/
+.dchenv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+.env
+README.md
+.github/
+```

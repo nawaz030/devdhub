@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevOps Command Hub</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>DevOps Command Hub</h1>
+      <div class="search-wrap">
+        <input id="search-input" type="text" placeholder="Try: remove docker container, change file permissions..." />
+        <button id="search-btn">Search</button>
+      </div>
+      <button id="favorites-toggle" class="favorites-toggle">★ Favorites</button>
+    </header>
+
+    <div class="body">
+      <aside class="sidebar" id="sidebar">
+        <div class="loading" id="sidebar-loading">Loading services...</div>
+      </aside>
+
+      <main class="content" id="content">
+        <div class="empty-state">Select a service from the sidebar, or search above.</div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

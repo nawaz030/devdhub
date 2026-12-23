@@ -1,0 +1,168 @@
+{
+  "slug": "aws",
+  "name": "AWS CLI",
+  "description": "Amazon Web Services command-line interface.",
+  "icon": "cloud",
+  "commands": [
+    {
+      "command": "aws configure",
+      "short_description": "Configure AWS CLI credentials",
+      "explanation": "Interactively prompts for an access key, secret key, default region, and output format, saved to ~/.aws/credentials.",
+      "example": "aws configure",
+      "tags": "configuration,setup",
+      "category": "AWS Configuration"
+    },
+    {
+      "command": "aws configure --profile prod",
+      "short_description": "Configure a named profile",
+      "explanation": "Sets up a separate, named credential profile so you can switch between AWS accounts.",
+      "example": "aws configure --profile prod",
+      "tags": "configuration,profiles",
+      "category": "AWS Configuration"
+    },
+    {
+      "command": "aws ec2 describe-instances",
+      "short_description": "List EC2 instances",
+      "explanation": "Returns detailed JSON describing every EC2 instance in the current region and account.",
+      "example": "aws ec2 describe-instances --query 'Reservations[].Instances[].InstanceId'",
+      "tags": "ec2,list",
+      "category": "EC2"
+    },
+    {
+      "command": "aws ec2 start-instances --instance-ids i-123",
+      "short_description": "Start a stopped EC2 instance",
+      "explanation": "Starts one or more previously-stopped EC2 instances by ID.",
+      "example": "aws ec2 start-instances --instance-ids i-0abcd1234efgh5678",
+      "tags": "ec2,start",
+      "category": "EC2"
+    },
+    {
+      "command": "aws ec2 stop-instances --instance-ids i-123",
+      "short_description": "Stop a running EC2 instance",
+      "explanation": "Stops one or more running EC2 instances, preserving their EBS volumes (unlike terminate).",
+      "example": "aws ec2 stop-instances --instance-ids i-0abcd1234efgh5678",
+      "tags": "ec2,stop",
+      "category": "EC2"
+    },
+    {
+      "command": "aws ec2 create-security-group --group-name g --description d",
+      "short_description": "Create a security group",
+      "explanation": "Creates a new EC2 security group (a virtual firewall) that can then have ingress/egress rules added.",
+      "example": "aws ec2 create-security-group --group-name web-sg --description 'Allow HTTP/SSH'",
+      "tags": "ec2,security-group",
+      "category": "EC2"
+    },
+    {
+      "command": "aws s3 ls",
+      "short_description": "List S3 buckets",
+      "explanation": "Lists every S3 bucket owned by the account.",
+      "example": "aws s3 ls",
+      "tags": "s3,list",
+      "category": "S3"
+    },
+    {
+      "command": "aws s3 cp file.txt s3://bucket/",
+      "short_description": "Upload a file to S3",
+      "explanation": "Copies a local file to an S3 bucket, used for both uploads and downloads depending on argument order.",
+      "example": "aws s3 cp backup.tar.gz s3://my-backups-bucket/",
+      "tags": "s3,upload",
+      "category": "File Upload/Download"
+    },
+    {
+      "command": "aws s3 cp s3://bucket/file.txt .",
+      "short_description": "Download a file from S3",
+      "explanation": "Copies an object from an S3 bucket to the local filesystem.",
+      "example": "aws s3 cp s3://my-backups-bucket/backup.tar.gz .",
+      "tags": "s3,download",
+      "category": "File Upload/Download"
+    },
+    {
+      "command": "aws s3 sync ./dist s3://bucket/",
+      "short_description": "Sync a local folder to an S3 bucket",
+      "explanation": "Uploads only new or changed files, and optionally deletes remote files not present locally (with --delete).",
+      "example": "aws s3 sync ./frontend/dist s3://my-site-bucket --delete",
+      "tags": "s3,sync",
+      "category": "S3"
+    },
+    {
+      "command": "aws s3 mb s3://bucket-name",
+      "short_description": "Create a new S3 bucket",
+      "explanation": "Creates ('make bucket') a new S3 bucket with a globally unique name.",
+      "example": "aws s3 mb s3://devops-command-hub-backups",
+      "tags": "s3,create",
+      "category": "S3"
+    },
+    {
+      "command": "aws iam list-users",
+      "short_description": "List IAM users",
+      "explanation": "Returns all IAM users configured in the AWS account.",
+      "example": "aws iam list-users",
+      "tags": "iam,list",
+      "category": "IAM"
+    },
+    {
+      "command": "aws iam create-user --user-name name",
+      "short_description": "Create an IAM user",
+      "explanation": "Creates a new IAM user identity that can later be given credentials and policies.",
+      "example": "aws iam create-user --user-name ci-deploy-bot",
+      "tags": "iam,create",
+      "category": "IAM"
+    },
+    {
+      "command": "aws iam attach-user-policy --user-name n --policy-arn a",
+      "short_description": "Attach a policy to an IAM user",
+      "explanation": "Grants an IAM user the permissions defined by an existing managed policy.",
+      "example": "aws iam attach-user-policy --user-name ci-deploy-bot --policy-arn arn:aws:iam::aws:policy/AmazonS3FullAccess",
+      "tags": "iam,policy",
+      "category": "IAM"
+    },
+    {
+      "command": "aws ec2 describe-vpcs",
+      "short_description": "List VPCs",
+      "explanation": "Returns all Virtual Private Clouds configured in the current region.",
+      "example": "aws ec2 describe-vpcs",
+      "tags": "vpc,networking",
+      "category": "VPC/Networking"
+    },
+    {
+      "command": "aws ec2 describe-subnets",
+      "short_description": "List subnets",
+      "explanation": "Returns all subnets, including which VPC and availability zone each belongs to.",
+      "example": "aws ec2 describe-subnets",
+      "tags": "vpc,networking,subnets",
+      "category": "VPC/Networking"
+    },
+    {
+      "command": "aws logs describe-log-groups",
+      "short_description": "List CloudWatch log groups",
+      "explanation": "Returns every CloudWatch Logs group in the account/region, used to locate application logs.",
+      "example": "aws logs describe-log-groups",
+      "tags": "cloudwatch,logs",
+      "category": "CloudWatch"
+    },
+    {
+      "command": "aws logs tail /aws/ec2/myapp --follow",
+      "short_description": "Stream CloudWatch logs live",
+      "explanation": "Tails a CloudWatch log group in real time, similar to `tail -f` for a local file.",
+      "example": "aws logs tail /ecs/devops-hub-api --follow",
+      "tags": "cloudwatch,logs,tail",
+      "category": "CloudWatch"
+    },
+    {
+      "command": "aws sts get-caller-identity",
+      "short_description": "Show which AWS identity is active",
+      "explanation": "Returns the account ID, user/role ARN, and user ID currently authenticated \u2014 the fastest way to sanity-check credentials.",
+      "example": "aws sts get-caller-identity",
+      "tags": "configuration,identity",
+      "category": "AWS Configuration"
+    },
+    {
+      "command": "aws ec2 describe-instance-status",
+      "short_description": "Check EC2 instance health",
+      "explanation": "Reports system and instance status checks for running EC2 instances.",
+      "example": "aws ec2 describe-instance-status --instance-ids i-0abcd1234efgh5678",
+      "tags": "ec2,status",
+      "category": "EC2"
+    }
+  ]
+}

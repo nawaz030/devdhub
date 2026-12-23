@@ -1,0 +1,280 @@
+{
+    "slug": "linux",
+    "name": "Linux",
+    "description": "Core Linux command-line utilities.",
+    "icon": "terminal",
+    "commands": [
+        {
+        "command": "ls -la",
+        "short_description": "List all files with details",
+        "explanation": "Lists all files and directories, including hidden ones (starting with '.'), showing permissions, owner, size, and modification date.",
+        "example": "ls -la /home/user",
+        "tags": "files,listing,directories",
+        "category": "Files/Directories"
+        },
+        {
+        "command": "cp -r src/ dest/",
+        "short_description": "Copy a directory recursively",
+        "explanation": "Copies a directory and all of its contents to a new location. The -r flag is required for directories.",
+        "example": "cp -r ./project ./project-backup",
+        "tags": "files,copy",
+        "category": "Files/Directories"
+        },
+        {
+        "command": "mv old.txt new.txt",
+        "short_description": "Move or rename a file",
+        "explanation": "Moves a file to a new location, or renames it if the destination is in the same directory.",
+        "example": "mv draft.md final.md",
+        "tags": "files,rename,move",
+        "category": "Files/Directories"
+        },
+        {
+        "command": "find / -name '*.log'",
+        "short_description": "Find files by name",
+        "explanation": "Searches recursively from the given path for files matching a name pattern.",
+        "example": "find /var/log -name '*.log' -mtime -1",
+        "tags": "files,search,find",
+        "category": "Files/Directories"
+        },
+        {
+        "command": "chmod 755 script.sh",
+        "short_description": "Change file permissions",
+        "explanation": "Sets read/write/execute permissions using octal notation: owner=rwx(7), group=rx(5), others=rx(5).",
+        "example": "chmod 755 deploy.sh",
+        "tags": "permissions,chmod,files",
+        "category": "Permissions"
+        },
+        {
+        "command": "chown user:group file.txt",
+        "short_description": "Change file owner and group",
+        "explanation": "Changes the owning user and group of a file or directory.",
+        "example": "sudo chown www-data:www-data /var/www/html/index.html",
+        "tags": "permissions,ownership",
+        "category": "Permissions"
+        },
+        {
+        "command": "chmod +x file.sh",
+        "short_description": "Make a file executable",
+        "explanation": "Adds execute permission for all permission classes without changing read/write bits.",
+        "example": "chmod +x install.sh",
+        "tags": "permissions,executable",
+        "category": "Permissions"
+        },
+        {
+        "command": "useradd -m newuser",
+        "short_description": "Create a new user with a home directory",
+        "explanation": "Creates a new system user account and, with -m, also creates their home directory.",
+        "example": "sudo useradd -m -s /bin/bash deploy",
+        "tags": "users,useradd",
+        "category": "Users/Groups"
+        },
+        {
+        "command": "usermod -aG sudo username",
+        "short_description": "Add a user to a group",
+        "explanation": "Adds a user to an additional group (-a appends, -G specifies group) without removing existing group memberships.",
+        "example": "sudo usermod -aG docker deploy",
+        "tags": "users,groups,usermod",
+        "category": "Users/Groups"
+        },
+        {
+        "command": "passwd username",
+        "short_description": "Change a user's password",
+        "explanation": "Prompts to set or change the password for the specified user account.",
+        "example": "sudo passwd deploy",
+        "tags": "users,password",
+        "category": "Users/Groups"
+        },
+        {
+        "command": "ps aux",
+        "short_description": "List all running processes",
+        "explanation": "Shows every process on the system with CPU/memory usage, in BSD-style output.",
+        "example": "ps aux | grep nginx",
+        "tags": "processes,ps",
+        "category": "Processes"
+        },
+        {
+        "command": "kill -9 1234",
+        "short_description": "Forcefully terminate a process",
+        "explanation": "Sends SIGKILL (signal 9) to the process with the given PID, forcing immediate termination.",
+        "example": "kill -9 $(pgrep -f myapp)",
+        "tags": "processes,kill",
+        "category": "Processes"
+        },
+        {
+        "command": "top",
+        "short_description": "Live view of system processes",
+        "explanation": "Displays an interactively updating list of processes sorted by CPU usage by default.",
+        "example": "top -o %MEM",
+        "tags": "processes,monitoring",
+        "category": "Processes"
+        },
+        {
+        "command": "ping -c 4 example.com",
+        "short_description": "Test network connectivity",
+        "explanation": "Sends 4 ICMP echo requests to a host and reports round-trip time and packet loss.",
+        "example": "ping -c 4 8.8.8.8",
+        "tags": "networking,ping",
+        "category": "Networking"
+        },
+        {
+        "command": "curl -I https://example.com",
+        "short_description": "Fetch HTTP headers from a URL",
+        "explanation": "Sends a HEAD request and prints only the response headers, useful for checking status codes quickly.",
+        "example": "curl -I https://api.example.com/health",
+        "tags": "networking,curl,http",
+        "category": "Networking"
+        },
+        {
+        "command": "netstat -tulpn",
+        "short_description": "List listening ports and processes",
+        "explanation": "Shows TCP/UDP listening sockets with the process that owns each one.",
+        "example": "sudo netstat -tulpn | grep 8000",
+        "tags": "networking,ports",
+        "category": "Networking"
+        },
+        {
+        "command": "df -h",
+        "short_description": "Show disk space usage",
+        "explanation": "Reports free and used disk space per mounted filesystem in human-readable units.",
+        "example": "df -h /",
+        "tags": "disk,storage",
+        "category": "Disk/Storage"
+        },
+        {
+        "command": "du -sh /var/log",
+        "short_description": "Show directory size",
+        "explanation": "Summarizes total disk usage of a directory in human-readable form.",
+        "example": "du -sh ./node_modules",
+        "tags": "disk,storage,du",
+        "category": "Disk/Storage"
+        },
+        {
+        "command": "apt update && apt upgrade -y",
+        "short_description": "Update and upgrade packages (Debian/Ubuntu)",
+        "explanation": "Refreshes the package index, then upgrades all installed packages to their latest versions.",
+        "example": "sudo apt update && sudo apt upgrade -y",
+        "tags": "package-management,apt",
+        "category": "Package Management"
+        },
+        {
+        "command": "apt install -y package",
+        "short_description": "Install a package (Debian/Ubuntu)",
+        "explanation": "Installs the named package and its dependencies from configured repositories.",
+        "example": "sudo apt install -y postgresql-client",
+        "tags": "package-management,apt,install",
+        "category": "Package Management"
+        },
+        {
+        "command": "tar -czvf archive.tar.gz folder/",
+        "short_description": "Create a compressed archive",
+        "explanation": "Creates a gzip-compressed tar archive. c=create, z=gzip, v=verbose, f=filename.",
+        "example": "tar -czvf backup.tar.gz ./data",
+        "tags": "archives,tar,compress",
+        "category": "Archives"
+        },
+        {
+        "command": "tar -xzvf archive.tar.gz",
+        "short_description": "Extract a compressed archive",
+        "explanation": "Extracts a gzip-compressed tar archive into the current directory.",
+        "example": "tar -xzvf backup.tar.gz -C /restore",
+        "tags": "archives,tar,extract",
+        "category": "Archives"
+        },
+        {
+        "command": "uname -a",
+        "short_description": "Show system information",
+        "explanation": "Prints kernel name, hostname, kernel release/version, and architecture.",
+        "example": "uname -a",
+        "tags": "system,info",
+        "category": "System Information"
+        },
+        {
+        "command": "free -h",
+        "short_description": "Show memory usage",
+        "explanation": "Displays total, used, and free RAM and swap in human-readable units.",
+        "example": "free -h",
+        "tags": "system,memory",
+        "category": "System Information"
+        },
+        {
+        "command": "ssh user@host",
+        "short_description": "Connect to a remote server",
+        "explanation": "Opens a secure shell session to a remote host using the given username.",
+        "example": "ssh ubuntu@ec2-1-2-3-4.compute.amazonaws.com",
+        "tags": "ssh,remote",
+        "category": "SSH"
+        },
+        {
+        "command": "scp file.txt user@host:/path",
+        "short_description": "Copy a file to a remote server",
+        "explanation": "Securely copies a file over SSH to a path on a remote host.",
+        "example": "scp app.tar.gz ubuntu@server:/home/ubuntu/",
+        "tags": "ssh,scp,transfer",
+        "category": "SSH"
+        },
+        {
+        "command": "systemctl restart nginx",
+        "short_description": "Restart a service",
+        "explanation": "Stops and starts a systemd-managed service, applying config changes.",
+        "example": "sudo systemctl restart nginx",
+        "tags": "services,systemctl",
+        "category": "Services"
+        },
+        {
+        "command": "systemctl status nginx",
+        "short_description": "Check a service's status",
+        "explanation": "Shows whether a systemd service is running, its recent logs, and its PID.",
+        "example": "systemctl status docker",
+        "tags": "services,systemctl,status",
+        "category": "Services"
+        },
+        {
+        "command": "export VAR=value",
+        "short_description": "Set an environment variable",
+        "explanation": "Sets an environment variable for the current shell session and any child processes.",
+        "example": "export DATABASE_URL=postgresql://localhost/mydb",
+        "tags": "environment,export",
+        "category": "Environment Variables"
+        },
+        {
+        "command": "echo $PATH",
+        "short_description": "Print an environment variable",
+        "explanation": "Prints the value of an environment variable; $PATH lists executable search directories.",
+        "example": "echo $PATH",
+        "tags": "environment,variables",
+        "category": "Environment Variables"
+        },
+        {
+        "command": "grep -r 'pattern' .",
+        "short_description": "Search text recursively",
+        "explanation": "Searches all files under a directory for lines matching a pattern.",
+        "example": "grep -r 'TODO' ./src",
+        "tags": "text-processing,grep,search",
+        "category": "Text Processing"
+        },
+        {
+        "command": "sed 's/foo/bar/g' file.txt",
+        "short_description": "Find and replace text in a file",
+        "explanation": "Streams a file through sed, replacing every occurrence of 'foo' with 'bar'.",
+        "example": "sed -i 's/localhost/prod.example.com/g' config.yml",
+        "tags": "text-processing,sed",
+        "category": "Text Processing"
+        },
+        {
+        "command": "cmd1 | cmd2",
+        "short_description": "Pipe output from one command to another",
+        "explanation": "Sends the standard output of the first command as the standard input of the second.",
+        "example": "ps aux | grep python",
+        "tags": "pipes,redirection",
+        "category": "Pipes/Redirection"
+        },
+        {
+        "command": "cmd > out.txt 2>&1",
+        "short_description": "Redirect stdout and stderr to a file",
+        "explanation": "Redirects standard output to a file, then redirects stderr (2) to wherever stdout (1) now points.",
+        "example": "./build.sh > build.log 2>&1",
+        "tags": "pipes,redirection",
+        "category": "Pipes/Redirection"
+        }
+    ]
+}
